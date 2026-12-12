@@ -1,0 +1,36 @@
+# Douglas da Silva
+
+> Douglas da Silva is Chief AI Officer at Cheesecake Labs, based in Florianópolis, Brazil. He has 20+ years building software and leading teams: developer first, then tech lead, then nine years as partner and executive director at Cheesecake Labs, where he helped scale an international operation past 100 people and served as CTO. His view: AI work should pay for itself.
+
+## About
+
+- Name: Douglas da Silva
+- Role: Chief AI Officer at Cheesecake Labs
+- Previously at Cheesecake Labs: partner, executive director and CTO (ran engineering and product)
+- Earlier: developer, then tech lead
+- Experience: 20+ years building software and leading teams
+- Location: Florianópolis, Brazil
+- Languages: English and Portuguese
+- Website: https://douglasdasilva.com.br/
+- LinkedIn (preferred contact): https://www.linkedin.com/in/douglasgimli/
+
+## Where he looks
+
+He works across four areas and asks the same question in each: where are we losing time or money, and what fixes it first?
+
+- Engineering: where the team waits, repeats itself or redoes work. The goal is shorter cycles, less repetitive work on senior people, and quality that holds when speed goes up.
+- Product: which decisions are slow because information shows up late. Shorter research, spec and feedback loops lead to better-informed decisions.
+- Operations: what the team does by hand every week. Manual handoffs, repeated checks and support work that grows with headcount are usually where money leaks and where automation pays back fastest.
+- Back office: which routine breaks first if volume doubles. Small fixes to reconciliation, documents and reports add up fast.
+
+## How he works
+
+- Most AI projects fail for a simple reason: nobody owns the result.
+- A pilot with no owner and no deadline is just a demo.
+- Price the problem first, then pick the tool.
+- If the return can't be measured, he doesn't start.
+- Strategy that falls apart in implementation is not strategy. He still reads code and still asks what things cost.
+
+## Contact
+
+The fastest way to reach Douglas is LinkedIn: https://www.linkedin.com/in/douglasgimli/
