@@ -4,20 +4,30 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#000000" />
 <title>Page not found · Douglas da Silva</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;1,500&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet" />
 <style>
-  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0a0a0b;color:#f2f2ef;font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;padding:24px}
-  h1{font-size:clamp(36px,6vw,64px);letter-spacing:-.03em;line-height:1.05;margin:0 0 16px;font-weight:600}
-  h1 span{color:#c8f04a}
-  a{color:#f2f2ef;border-bottom:1px solid #c8f04a;text-decoration:none}
-  p{color:#a8a8a2;margin:0}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;min-height:100svh;background:#000;color:#efeeea;font:400 18px/1.55 "Inter Tight",system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px;padding:clamp(20px,6vw,104px)}
+  h1{font:500 clamp(52px,8vw,132px)/.9 Cormorant,Georgia,serif;letter-spacing:-.022em;margin:0 0 28px}
+  em{color:#e2aa4b}
+  p{margin:0;color:#c4c3be}
+  a{color:#efeeea;text-underline-offset:.3em;text-decoration-color:#e2aa4b;text-decoration-thickness:1px}
+  a:focus-visible{outline:2px solid #e2aa4b;outline-offset:4px}
+  img{width:100%;max-height:80svh;object-fit:contain;display:block}
+  @media(max-width:760px){body{grid-template-columns:minmax(0,1fr);align-content:center}img{order:-1;max-height:46svh}}
 </style>
 </head>
 <body>
 <main>
-  <h1>Nothing here<span>.</span></h1>
-  <p>Go back to <a href="/">douglasdasilva.com.br</a>.</p>
+  <h1>Nothing <em>in this block</em></h1>
+  <p>The page you asked for is not here. Go back to <a href="/">douglasdasilva.com.br</a>.</p>
 </main>
+<img src="/img/block.webp" alt="" />
 </body>
 </html>

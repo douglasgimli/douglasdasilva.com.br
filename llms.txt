@@ -25,11 +25,13 @@ He works across four areas and asks the same question in each: where are we losi
 
 ## How he works
 
-- Most AI projects fail for a simple reason: nobody owns the result.
-- A pilot with no owner and no deadline is just a demo.
-- Price the problem first, then pick the tool.
-- If the return can't be measured, he doesn't start.
-- Strategy that falls apart in implementation is not strategy. He still reads code and still asks what things cost.
+- One person owns the result. Most AI projects fail because nobody does.
+- Every pilot has an owner and a deadline. Without them it stays a demo.
+- Price the problem before picking the tool.
+- If the return can't be measured, he doesn't start the project.
+- He still reads code and still asks what things cost.
+
+The site has a calculator for the third rule: people who do a task × hours each per week × 48 working weeks × cost of one hour = what the task costs a year. That cost × the share AI could take over = the most a fix can cost if it has to pay for itself in a year.
 
 ## Contact
 
