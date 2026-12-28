@@ -22,7 +22,7 @@ h2{font-size:clamp(40px,5vw,76px)}em{font-style:italic;color:var(--gold)}
 .brand:hover .seam{animation:seam .9s var(--ease)}@keyframes seam{from{stroke-dashoffset:40}to{stroke-dashoffset:0}}
 nav{display:flex;gap:28px}nav a{text-decoration:none;color:#b9b8b3;min-height:44px;display:flex;align-items:center;font-size:16px;background:linear-gradient(var(--gold),var(--gold)) no-repeat 0 78%/0 1px;transition:background-size .45s var(--ease),color .2s}
 nav a:hover,nav a.on{color:var(--ink);background-size:100% 1px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border:1px solid #55544f;border-radius:99px;text-decoration:none;font-weight:500;font-size:16px;transition:background .3s,color .3s,border-color .3s}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border:1px solid #6b6a66;border-radius:99px;text-decoration:none;font-weight:500;font-size:16px;transition:background .3s,color .3s,border-color .3s}
 .btn:hover{background:var(--gold);border-color:var(--gold);color:#000}
 .roll{display:block;position:relative;overflow:hidden;height:1.5em;line-height:1.5}
 .roll span{display:inline-block;transition:transform .45s var(--ease);transition-delay:calc(var(--i)*18ms);text-shadow:0 1.5em 0 currentColor}
