@@ -18,8 +18,7 @@ h2{font-size:clamp(40px,5vw,76px)}em{font-style:italic;color:var(--gold)}
 #head::before{content:"";position:absolute;inset:0 0 -40px;z-index:-1;background:linear-gradient(#000 20%,transparent);pointer-events:none;opacity:.85}
 #head.off{transform:translateY(-110%)}#head:focus-within{transform:none}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:500;min-height:44px;margin-right:auto;white-space:nowrap}
-.brand svg{width:24px;overflow:visible}.brand .rock{fill:var(--slab)}.brand .light{fill:var(--gold);transform-box:fill-box;transform-origin:top}
-.brand:hover .light{animation:open .8s var(--ease)}@keyframes open{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.brand img{width:auto;height:44px;display:block}
 nav{display:flex;gap:28px}nav a{text-decoration:none;color:#b9b8b3;min-height:44px;display:flex;align-items:center;font-size:16px;background:linear-gradient(var(--gold),var(--gold)) no-repeat 0 78%/0 1px;transition:background-size .45s var(--ease),color .2s}
 nav a:hover,nav a.on{color:var(--ink);background-size:100% 1px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border:1px solid #6b6a66;border-radius:99px;text-decoration:none;font-weight:500;font-size:16px;transition:background .3s,color .3s,border-color .3s}
@@ -149,9 +148,9 @@ footer{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px 40px;just
 
 /* header over the light slab */
 #head::before{transition:background .3s}
-#head.light{color:#111}#head.light::before{background:var(--slab);inset:0;opacity:1}#head.light .btn{border-color:#111}#head.light .btn:hover{border-color:var(--gold)}#head.light .brand .rock{fill:#111}
+#head.light{color:#111}#head.light::before{background:var(--slab);inset:0;opacity:1}#head.light .btn{border-color:#111}#head.light .btn:hover{border-color:var(--gold)}
 @media(min-width:901px){#head.light nav a{color:#33322f}}
-@media(max-width:900px){#head.light #menu[aria-expanded=false] i{background:#111}#head.light:has(#menu[aria-expanded=true]){color:var(--ink)}#head.light:has(#menu[aria-expanded=true])::before{background:#000}#head.light:has(#menu[aria-expanded=true]) .btn{border-color:#55544f}#head.light:has(#menu[aria-expanded=true]) .brand .rock{fill:var(--slab)}}
+@media(max-width:900px){#head.light #menu[aria-expanded=false] i{background:#111}#head.light:has(#menu[aria-expanded=true]){color:var(--ink)}#head.light:has(#menu[aria-expanded=true])::before{background:#000}#head.light:has(#menu[aria-expanded=true]) .btn{border-color:#55544f}}
 
 /* without scripts, or when the visitor asks for less motion: the same page, laid out in normal flow */
 html:not(.live) :is(.hero,.steps){height:auto}
