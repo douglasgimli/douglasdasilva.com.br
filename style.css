@@ -18,8 +18,8 @@ h2{font-size:clamp(40px,5vw,76px)}em{font-style:italic;color:var(--gold)}
 #head::before{content:"";position:absolute;inset:0 0 -40px;z-index:-1;background:linear-gradient(#000 20%,transparent);pointer-events:none;opacity:.85}
 #head.off{transform:translateY(-110%)}#head:focus-within{transform:none}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:500;min-height:44px;margin-right:auto;white-space:nowrap}
-.brand svg{width:24px;overflow:visible}.rock{fill:#262627;stroke:var(--ink);stroke-width:1.200}.seam{fill:none;stroke:var(--gold);stroke-width:2;stroke-dasharray:40;transition:stroke-dashoffset .8s var(--ease)}
-.brand:hover .seam{animation:seam .9s var(--ease)}@keyframes seam{from{stroke-dashoffset:40}to{stroke-dashoffset:0}}
+.brand svg{width:24px;overflow:visible}.brand .rock{fill:var(--slab)}.brand .light{fill:var(--gold);transform-box:fill-box;transform-origin:top}
+.brand:hover .light{animation:open .8s var(--ease)}@keyframes open{from{transform:scaleY(0)}to{transform:none}}
 nav{display:flex;gap:28px}nav a{text-decoration:none;color:#b9b8b3;min-height:44px;display:flex;align-items:center;font-size:16px;background:linear-gradient(var(--gold),var(--gold)) no-repeat 0 78%/0 1px;transition:background-size .45s var(--ease),color .2s}
 nav a:hover,nav a.on{color:var(--ink);background-size:100% 1px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border:1px solid #6b6a66;border-radius:99px;text-decoration:none;font-weight:500;font-size:16px;transition:background .3s,color .3s,border-color .3s}
@@ -67,7 +67,6 @@ input[type=range]:hover::-webkit-slider-thumb,input[type=range]:focus-visible::-
 .bars i{display:block;height:100%;transform-origin:bottom;background:#111;transition:transform .8s var(--ease);transition-delay:calc(var(--i)*22ms)}.bars i:last-child{background:#b07a1c}
 .k2{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:#44433f;border-top:1px solid #111;padding-top:8px}
 .verdict{font:500 clamp(25px,2.300vw,36px)/1.150 var(--serif);margin-top:30px;max-width:20em}.verdict strong{font-weight:600;font-variant-numeric:lining-nums;background:linear-gradient(#e2aa4b,#e2aa4b) no-repeat 0 92%/100% .32em}
-.fine{font-size:14px;color:#44433f;margin-top:14px}
 
 /* stepped scenes */
 .steps{height:460vh}#look{margin-top:30vh}
@@ -150,7 +149,7 @@ footer{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px 40px;just
 
 /* header over the light slab */
 #head::before{transition:background .3s}
-#head.light{color:#111}#head.light::before{background:var(--slab);inset:0;opacity:1}#head.light .btn{border-color:#111}#head.light .btn:hover{border-color:var(--gold)}#head.light .rock{stroke:#111;fill:#111}
+#head.light{color:#111}#head.light::before{background:var(--slab);inset:0;opacity:1}#head.light .btn{border-color:#111}#head.light .btn:hover{border-color:var(--gold)}#head.light .brand .rock{fill:#111}
 @media(min-width:901px){#head.light nav a{color:#33322f}}
 @media(max-width:900px){#head.light #menu[aria-expanded=false] i{background:#111}#head.light:has(#menu[aria-expanded=true]){color:var(--ink)}#head.light:has(#menu[aria-expanded=true])::before{background:#000}#head.light:has(#menu[aria-expanded=true]) .btn{border-color:#55544f}}
 
