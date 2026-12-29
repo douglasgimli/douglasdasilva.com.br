@@ -141,7 +141,7 @@ function drawDust(t){ dx.setTransform(dpr,0,0,dpr,0,0); dx.clearRect(0,0,W,H);
 /* ------------------------------------------------ words that light up */
 const big=$('[data-words]'), bigW=words(big);
 let litAt=-1;
-function lightWords(){ if(calm) return; const r=big.getBoundingClientRect(); if(r.top===litAt||r.bottom<-H||r.top>H*2) return; litAt=r.top; const p=clamp((H*.86-r.top)/(r.height+H*.34))*(bigW.length+6); bigW.forEach((w,i)=>w.style.opacity=.17+.83*clamp((p-i)/6)); }
+function lightWords(){ if(calm) return; const r=big.getBoundingClientRect(); if(r.top===litAt||r.bottom<-H||r.top>H*2) return; litAt=r.top; const p=clamp((H*.86-r.top)/(r.height+H*.08))*(bigW.length+6); bigW.forEach((w,i)=>w.style.opacity=.17+.83*clamp((p-i)/6)); }
 
 /* ------------------------------------------------ calculator */
 const total=$('#total'), usd=n=>'$'+Math.round(n).toLocaleString('en-US');
