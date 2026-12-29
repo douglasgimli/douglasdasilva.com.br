@@ -102,14 +102,15 @@ function intro(){
     .to(scene,{base:.27,duration:2.2,ease:'power2.inOut'},.9);
 }
 if(hasG&&!calm){
-  gsap.from('h1 .ln>*',{yPercent:115,duration:1.5,ease:'expo.out',stagger:.13,delay:.25});
+  gsap.from('h1 .ln>*',{yPercent:150,duration:1.5,ease:'expo.out',stagger:.13,delay:.25});
   gsap.from('.sub',{opacity:0,y:18,duration:1.1,ease:'power3.out',delay:.95});
 }
-let W=0,H=0,dpr=1,headTop=400;
+let W=0,H=0,V=0,dpr=1,headTop=400;
 function layout(p){ // where the bust sits, in css px
   const wide=W>900, q=ease(p,.30,.72);
-  let h=wide?Math.min(H*1.02,W*.66):Math.min(H*.66,W*1.22,Math.max(270,(headTop-50)*1.16));
-  let cx=wide?W*.735:W*.56, cy=wide?H*.525:58+h*.46;
+  const tight=wide&&W*.66<H*1.02;
+  let h=wide?(tight?W*.61:H*1.02):Math.min(H*.66,W*1.22,Math.max(270,(headTop-50)*1.16));
+  let cx=wide?W*(tight?.76:.735):W*.56, cy=wide?H*.525:58+h*.46;
   h+=((wide?h*1.34:Math.min(H*.86,W*1.6))-h)*q; cx+=(W*.5-cx)*q; cy+=(H*.54-cy)*q; if(!wide) cy+=(H-h*.39-cy)*ease(p,.8,1);
   return {cx,cy,h,w:h*.8};
 }
@@ -231,10 +232,10 @@ function buildVein(){
 }
 let headY=0, drawn='';
 function drawVein(t){
-  const key=scrollY+'|'+Math.round(headY*4)+'|'+W+'|'+H+'|'+docH; if(key===drawn) return; drawn=key;
-  vx.setTransform(dpr,0,0,dpr,0,0); vx.clearRect(0,0,W,H); if(!pts.length) return;
+  const key=scrollY+'|'+Math.round(headY*4)+'|'+W+'|'+V+'|'+docH; if(key===drawn) return; drawn=key;
+  vx.setTransform(dpr,0,0,dpr,0,0); vx.clearRect(0,0,W,V+1); if(!pts.length) return;
   const y0=scrollY, end=calm?1e9:headY; let a=0; while(a<pts.length-1&&pts[a+1][1]<y0-60) a++;
-  if(pts[a][1]>y0+H+60) return; let z=a; while(z<pts.length-1&&pts[z][1]<y0+H+60) z++;
+  if(pts[a][1]>y0+V+60) return; let z=a; while(z<pts.length-1&&pts[z][1]<y0+V+60) z++;
   vx.lineJoin='round'; vx.lineCap='round';
   vx.beginPath(); for(let i=a;i<=z;i++) vx.lineTo(pts[i][0],pts[i][1]-y0); vx.strokeStyle='rgba(143,142,138,.20)'; vx.lineWidth=1; vx.stroke();
   let hx=null; vx.beginPath(); for(let i=a;i<=z;i++){ const [x,y]=pts[i]; if(y<=end){vx.lineTo(x,y-y0);continue} const p=pts[Math.max(i-1,0)], f=clamp((end-p[1])/(y-p[1]||1)); if(end>=p[1]&&i>0){hx=[p[0]+(x-p[0])*f,end-y0]; vx.lineTo(...hx)} break; }
@@ -249,8 +250,8 @@ if(fine&&!calm){ addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.
   $$('[data-magnet]').forEach(b=>{ b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();hasG&&gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.28,y:(e.clientY-r.top-r.height/2)*.38,duration:.5,ease:'power3.out'})}); b.addEventListener('pointerleave',()=>hasG&&gsap.to(b,{x:0,y:0,duration:.9,ease:'elastic.out(1,.4)'})); }); }
 
 /* ------------------------------------------------ one loop for everything */
-function size(){ W=document.documentElement.clientWidth; H=stage.clientHeight||innerHeight; if(calm) H=innerHeight; dpr=Math.min(devicePixelRatio||1,1.75);
-  [bust,dust,vein].forEach(c=>{ const w=Math.round(W*dpr), h=Math.round((c===vein?innerHeight:H)*dpr); if(c.width!==w||c.height!==h){c.width=w;c.height=h} }); if(gl) gl.viewport(0,0,bust.width,bust.height); headTop=headEl.offsetTop; drawn=''; docH=document.documentElement.scrollHeight; buildVein(); }
+function size(){ W=document.documentElement.clientWidth; H=stage.clientHeight||innerHeight; if(calm) H=innerHeight; V=Math.max(vein.clientHeight,innerHeight); dpr=Math.min(devicePixelRatio||1,1.75);
+  [bust,dust,vein].forEach(c=>{ const w=Math.round(W*dpr), h=Math.round((c===vein?V:H)*dpr); if(c.width!==w||c.height!==h){c.width=w;c.height=h} }); if(gl) gl.viewport(0,0,bust.width,bust.height); headTop=headEl.offsetTop; drawn=''; docH=document.documentElement.scrollHeight; buildVein(); }
 const header=$('#head'), links=$$('#nav a'), secs=links.map(a=>$(a.getAttribute('href'))); let last=scrollY;
 function frame(t){
   if(lenis) lenis.raf(t);
@@ -261,7 +262,7 @@ function frame(t){
   headY+=(y+H*.64-headY)*(Math.abs(y+H*.64-headY)>H*2?1:.14); drawVein(t);
   if(mouse.on) spark.style.transform=`translate3d(${mouse.sx+(mouse.x-mouse.sx)*.5}px,${mouse.sy+(mouse.y-mouse.sy)*.5}px,0)`;
   const d=door.getBoundingClientRect(); if(d.top<H){ const wander=!mouse.on&&!calm, still=calm; door.style.setProperty('--mx',(still?W*.5:wander?W*(.5+.05*Math.sin(t/1600)):mouse.sx)+'px'); door.style.setProperty('--my',(still||wander?d.height*.52:mouse.sy-d.top)+'px'); }
-  const sl=secs[0].getBoundingClientRect(); header.classList.toggle('light',sl.top<40&&sl.bottom>70);
+  header.classList.toggle('past',hr.bottom<90); const sl=secs[0].getBoundingClientRect(); header.classList.toggle('light',sl.top<40&&sl.bottom>70);
   if(Math.abs(y-last)>6){ header.classList.toggle('off',y>last&&y>H*.6&&!nav.classList.contains('open')); last=y;
     links.forEach((a,i)=>{const r=secs[i].getBoundingClientRect();a.classList.toggle('on',r.top<H*.5&&r.bottom>H*.5)}); }
   requestAnimationFrame(frame);

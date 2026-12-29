@@ -17,7 +17,10 @@ h2{font-size:clamp(40px,5vw,76px)}em{font-style:italic;color:var(--gold)}
 #head{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:32px;padding:16px var(--edge);transition:transform .5s var(--ease)}
 #head::before{content:"";position:absolute;inset:0 0 -40px;z-index:-1;background:linear-gradient(#000 20%,transparent);pointer-events:none;opacity:.85}
 #head.off{transform:translateY(-110%)}#head:focus-within{transform:none}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:500;min-height:44px;margin-right:auto;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:500;min-height:44px;margin-right:auto;white-space:nowrap;visibility:hidden;opacity:0;transform:translateY(-10px);transition:opacity .45s,transform .6s var(--ease),visibility 0s .45s}
+/* the bust is already on stage at the top: the mark only shows up once it has left */
+#head.past:not(.light)::before{background:linear-gradient(#000 62%,transparent);opacity:1}
+#head.past .brand{visibility:visible;opacity:1;transform:none;transition-delay:0s}
 .brand img{width:auto;height:44px;display:block}
 nav{display:flex;gap:28px}nav a{text-decoration:none;color:#b9b8b3;min-height:44px;display:flex;align-items:center;font-size:16px;background:linear-gradient(var(--gold),var(--gold)) no-repeat 0 78%/0 1px;transition:background-size .45s var(--ease),color .2s}
 nav a:hover,nav a.on{color:var(--ink);background-size:100% 1px}
@@ -35,7 +38,7 @@ nav a:hover,nav a.on{color:var(--ink);background-size:100% 1px}
 .fallback{position:absolute;height:92%;width:auto;right:4%;top:6%;max-width:none}#bust{visibility:hidden}.gl #bust{visibility:visible}.gl .fallback{visibility:hidden}
 .hero .head{position:absolute;left:var(--edge);bottom:clamp(40px,9vh,104px);width:min(58%,860px)}
 h1{font-size:clamp(56px,8.600vw,148px);line-height:.88}
-.ln{display:block;overflow:hidden;padding:.06em .1em .14em 0;margin-bottom:-.12em}.ln>*{display:block}
+.ln{display:block;overflow:hidden;padding:.06em .1em .34em .1em;margin:0 0 -.32em -.1em}.ln>*{display:block}
 .sub{max-width:33em;margin-top:30px;font-size:clamp(17px,1.300vw,20px);color:#c4c3be}
 .say{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:0 var(--pad);font-size:clamp(40px,6vw,96px);visibility:hidden}
 .say>span{max-width:15em}.say em{display:block;margin-top:.18em}.say .w{display:inline-block}
@@ -117,7 +120,8 @@ svg .dot{fill:#fff}svg .halo{fill:url(#halo)}svg text{font:500 58px var(--serif)
 #contact .in>p{max-width:32em;margin-top:28px;font-size:19px;color:#d0cfca}
 footer{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;align-items:center;padding:22px var(--edge) 34px;border-top:1px solid var(--line);color:#a3a29d;font-size:15px}footer a{min-height:44px;display:flex;align-items:center}
 
-#vein{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+/* as tall as the screen gets once a phone hides its address bar, so it never resizes mid scroll */
+#vein{position:fixed;inset:0 0 auto;width:100%;height:100vh;height:100lvh;pointer-events:none;z-index:0}
 #spark{position:fixed;left:0;top:0;width:8px;height:8px;margin:-4px;border-radius:50%;background:#ffe2a6;box-shadow:0 0 14px 4px rgba(226,170,75,.55);pointer-events:none;z-index:50;opacity:0}
 
 @media(max-width:900px){
@@ -134,9 +138,11 @@ footer{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px 40px;just
  #path h2{margin-bottom:14px}#path h3{font-size:40px;margin:6px 0 10px}#path article p:last-child,#look article p{font-size:16px}.ticks{margin-top:18px}
  .panels article{align-self:start}
 }
+@media(max-width:374px){.brand span{display:none}}
+@media(min-width:901px) and (max-width:1250px){.hero .sub{max-width:min(33em,45vw)}}
 @media(max-width:640px){
  .k2{white-space:nowrap}.k2 span:nth-child(2){display:none}
- .brand span{display:none}.aside{padding:0}.names{display:grid;grid-template-columns:auto auto;justify-content:start;gap:0 28px}#rules ul{grid-template-columns:minmax(0,1fr)}#rules li,#rules li:nth-child(n){padding-inline:0;border-right:0}
+ .brand{gap:10px}.aside{padding:0}.names{display:grid;grid-template-columns:auto auto;justify-content:start;gap:0 28px}#rules ul{grid-template-columns:minmax(0,1fr)}#rules li,#rules li:nth-child(n){padding-inline:0;border-right:0}
  #intro{padding:18vh 0 26vh}
 }
 @media(max-height:700px) and (min-width:901px){#look article p,#path article p:last-child{font-size:16px}}
@@ -173,3 +179,5 @@ html:not(.js) :is(#menu,#rules svg,.bars,.field){display:none}
 #look .nm{display:none}
 html:not(.live) #look .nm{display:block;margin:0 0 10px;font:italic 500 30px/1.1 var(--serif);color:var(--gold)}
 @media(max-width:900px){html:not(.js) #head{position:absolute;flex-wrap:wrap}html:not(.js) nav{position:static;height:auto;width:100%;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;gap:0 20px;padding:0;visibility:visible;opacity:1;background:none}html:not(.js) nav a{font:400 16px/1.4 var(--sans)}}
+@media(min-width:901px) and (max-aspect-ratio:3/2){html:not(.live) .fallback{height:auto;width:45vw;right:1vw;top:14vh}}
+@media(max-width:900px){html:not(.live) .fallback{width:min(100%,45vh)}html:not(.js) .brand{display:none}}
