@@ -1,12 +1,12 @@
 # Douglas da Silva
 
-> Douglas da Silva is Chief AI Officer at Cheesecake Labs, based in Florianópolis, Brazil. He has 20+ years building software and leading teams: developer first, then tech lead, then CTO and partner at Cheesecake Labs, where he helped scale an international operation past 100 people. His view: AI work should pay for itself.
+> Douglas da Silva is Chief AI Officer at Cheesecake Labs, based in Florianópolis, Brazil. He has 20+ years building software and leading teams: full stack developer first, then tech lead, then CTO and partner at Cheesecake Labs, where he helped scale an international operation past 100 people. His view: AI work should pay for itself.
 
 ## About
 
-- Name: Douglas da Silva
+- Name: Douglas da Silva (Doug Gimli)
 - Role: Chief AI Officer at Cheesecake Labs
-- Previously at Cheesecake Labs: CTO and partner (ran engineering and product)
+- Previously CTO at Cheesecake Labs (ran engineering and product)
 - Earlier: full stack developer, then tech lead
 - Experience: 20+ years building software and leading teams
 - Location: Florianópolis, Brazil
